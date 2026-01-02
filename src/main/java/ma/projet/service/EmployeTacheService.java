@@ -1,0 +1,82 @@
+package ma.projet.service;
+
+import ma.projet.classes.EmployeTache;
+import ma.projet.dao.IDao;
+import ma.projet.util.HibernateUtil;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import java.util.List;
+
+public class EmployeTacheService implements IDao<EmployeTache> {
+    @Override
+    public boolean create(EmployeTache o) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            session.save(o);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx != null)
+                tx.rollback();
+            return false;
+        } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public boolean delete(EmployeTache o) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            session.delete(o);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx != null)
+                tx.rollback();
+            return false;
+        } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public boolean update(EmployeTache o) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            session.update(o);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx != null)
+                tx.rollback();
+            return false;
+        } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public EmployeTache findById(int id) {
+        return null; // Composite key
+    }
+
+    @Override
+    public List<EmployeTache> findAll() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        List<EmployeTache> ets = null;
+        try {
+            ets = session.createQuery("from EmployeTache").list();
+        } finally {
+            session.close();
+        }
+        return ets;
+    }
+}
